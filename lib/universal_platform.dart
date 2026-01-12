@@ -14,9 +14,10 @@ abstract class UniversalPlatform {
   static bool get isAndroid => currentUniversalPlatform == UniversalPlatformType.Android;
   static bool get isIOS => currentUniversalPlatform == UniversalPlatformType.IOS;
   static bool get isFuchsia => currentUniversalPlatform == UniversalPlatformType.Fuchsia;
+  static bool get isOhos => currentUniversalPlatform == UniversalPlatformType.Ohos;
 
   static bool get isApple => UniversalPlatform.isIOS || UniversalPlatform.isMacOS;
-  static bool get isMobile => UniversalPlatform.isIOS || UniversalPlatform.isAndroid;
+  static bool get isMobile => UniversalPlatform.isIOS || UniversalPlatform.isAndroid || UniversalPlatform.isOhos;
   static bool get isDesktop => isLinux || isMacOS || isWindows;
   static bool get isDesktopOrWeb => UniversalPlatform.isDesktop || UniversalPlatform.isWeb;
 
@@ -36,6 +37,8 @@ abstract class UniversalPlatform {
         return "ios";
       case UniversalPlatformType.Fuchsia:
         return "fuchsia";
+      case UniversalPlatformType.Ohos:
+        return "ohos";
     }
   }
 }
@@ -48,4 +51,5 @@ enum UniversalPlatformType {
   Android,
   Fuchsia,
   IOS,
+  Ohos,
 }
